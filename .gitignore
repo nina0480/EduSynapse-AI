@@ -1,0 +1,31 @@
+
+# Private credentials - NEVER upload
+shared-ai-key.tmp
+ai-db-password.tmp
+reset-ai-user.sql
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated files
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+venv/
+**/venv/
+target/
+**/target/
+dist/
+**/dist/
+
+# Logs and editor files
+*.log
+.vscode/
+.idea/
+
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/

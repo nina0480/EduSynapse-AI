@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { @apply bg-navy text-ink font-sans antialiased; }
+* { scrollbar-width: thin; scrollbar-color: #2A3650 transparent; }
+input[type='date']::-webkit-calendar-picker-indicator { filter: invert(0.8); }
+select option { background: #182033; color: #F8FAFC; }
+
+@layer components {
+  .input { @apply w-full rounded-xl border border-navy-line bg-navy px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 outline-none transition focus:border-violet focus:ring-2 focus:ring-violet/30 disabled:opacity-60; }
+  .input-error { @apply border-rose-500 focus:border-rose-500 focus:ring-rose-500/30; }
+  .card { @apply rounded-2xl border border-navy-line bg-navy-surface; }
+}
