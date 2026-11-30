@@ -27,6 +27,7 @@ public class Student {
     @Column(length = 255) private String address;
     @Column(name = "guardian_name", length = 100) private String guardianName;
     @Column(name = "guardian_phone", length = 20) private String guardianPhone;
+    @Column(name = "guardian_email", length = 150) private String guardianEmail;
     @ManyToOne(optional = false) @JoinColumn(name = "branch_id", nullable = false) private Branch branch;
     @Column(name = "admission_date") private LocalDate admissionDate;
     @Enumerated(EnumType.STRING) @Column(nullable = false, length = 20) private StudentStatus status = StudentStatus.ACTIVE;

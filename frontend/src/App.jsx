@@ -12,6 +12,7 @@ import Assessments from './pages/Assessments.jsx';
 import Resources from './pages/Resources.jsx';
 import Admissions from './pages/Admissions.jsx';
 import AiCenter from './pages/AiCenter.jsx';
+import Notifications from './pages/Notifications.jsx';
 import { LoadingState } from './components/ui.jsx';
 import { canAccess, landingPath } from './utils/permissions.js';
 
@@ -48,6 +49,7 @@ export default function App() {
         <Route path="/assessments" element={<Allowed path="/assessments"><Assessments /></Allowed>} />
         <Route path="/resources" element={<Allowed path="/resources"><Resources /></Allowed>} />
         <Route path="/admissions" element={<Allowed path="/admissions"><Admissions /></Allowed>} />
+        <Route path="/notifications" element={<Allowed path="/notifications"><Notifications /></Allowed>} />
         <Route path="/ai-center" element={<Allowed path="/ai-center"><AiCenter /></Allowed>} />
       </Route>
       <Route path="*" element={<Home />} />

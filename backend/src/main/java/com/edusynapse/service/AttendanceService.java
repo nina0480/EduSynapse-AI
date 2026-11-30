@@ -11,6 +11,7 @@ import com.edusynapse.security.AccessScope;
 import com.edusynapse.exception.ForbiddenException;
 import com.edusynapse.util.AttendanceMath;
 import com.edusynapse.util.CurrentUser;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
@@ -26,9 +27,11 @@ public class AttendanceService {
     private final UserRepository users;
     private final ActivityService activity;
     private final AccessScope access;
+    private final ApplicationEventPublisher publisher;
 
-    public AttendanceService(AttendanceRepository repo, StudentRepository students, UserRepository users, ActivityService activity, AccessScope access) {
-        this.access = access;
+    public AttendanceService(AttendanceRepository repo, StudentRepository students, UserRepository users, ActivityService activity, AccessScope access,
+                             ApplicationEventPublisher publisher) {
+        this.access = access; this.publisher = publisher;
         this.repo = repo; this.students = students; this.users = users; this.activity = activity;
     }
 
@@ -70,6 +73,9 @@ public class AttendanceService {
             a.setRemarks(BranchService.blank(e.remarks())); a.setMarkedBy(marker);
             saved.add(repo.save(a));
         }
+        List<AbsenceEvent.Item> absent = saved.stream().filter(a -> a.getStatus() == AttendanceStatus.ABSENT)
+                .map(a -> new AbsenceEvent.Item(a.getStudent().getId(), a.getAttendanceDate())).toList();
+        if (!absent.isEmpty()) publisher.publishEvent(new AbsenceEvent(absent));   // e-mails go out after this transaction commits
         Branch branch = saved.get(0).getStudent().getBranch();
         boolean singleBranch = saved.stream().allMatch(a -> a.getStudent().getBranch().getId().equals(branch.getId()));
         activity.log("ATTENDANCE_RECORDED", "Recorded attendance for " + saved.size() + " student(s) on " + req.date(), singleBranch ? branch : null);

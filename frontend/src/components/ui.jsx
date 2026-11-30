@@ -52,6 +52,7 @@ const TONES = {
   ACTIVE: 'bg-emerald-500/15 text-emerald-300', PRESENT: 'bg-emerald-500/15 text-emerald-300', COMPLETED: 'bg-emerald-500/15 text-emerald-300',
   INACTIVE: 'bg-slate-500/20 text-slate-300', GRADUATED: 'bg-cyan/15 text-cyan', EXCUSED: 'bg-sky-500/15 text-sky-300',
   LATE: 'bg-amber-500/15 text-amber-300', ABSENT: 'bg-rose-500/15 text-rose-300',
+  SENT: 'bg-emerald-500/15 text-emerald-300', FAILED: 'bg-rose-500/15 text-rose-300', SKIPPED: 'bg-amber-500/15 text-amber-300',
   APPLIED: 'bg-slate-500/20 text-slate-300', SHORTLISTED: 'bg-sky-500/15 text-sky-300', ADMITTED: 'bg-emerald-500/15 text-emerald-300', REJECTED: 'bg-rose-500/15 text-rose-300',
   AVAILABLE: 'bg-emerald-500/15 text-emerald-300', MAINTENANCE: 'bg-amber-500/15 text-amber-300', RETIRED: 'bg-slate-500/20 text-slate-300',
   EXAM: 'bg-violet/20 text-violet-soft', QUIZ: 'bg-cyan/15 text-cyan', ASSIGNMENT: 'bg-sky-500/15 text-sky-300', PROJECT: 'bg-fuchsia-500/15 text-fuchsia-300',

@@ -21,6 +21,7 @@ const PAGES = {
   '/assessments': ['ADMIN', 'BRANCH_MANAGER', 'FACULTY'],
   '/resources': ['ADMIN', 'BRANCH_MANAGER'],
   '/admissions': ['ADMIN', 'BRANCH_MANAGER'],
+  '/notifications': ['ADMIN', 'BRANCH_MANAGER'],
   '/ai-center': ['ADMIN'],
 };
 export const canAccess = (role, path) => (PAGES[path] || []).includes(role);

@@ -27,6 +27,19 @@ if ($key -notmatch '^[A-Za-z0-9+/]{43}=$') {
 $secure = Read-Host "Enter MySQL root password" -AsSecureString
 $env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $secure).Password
 
+# Optional: automatic absence e-mails to parents (press Enter to skip)
+$mailUser = (Read-Host "Gmail address for absence e-mails (press Enter to skip)").Trim()
+if ($mailUser -ne "") {
+    $mailSecure = Read-Host "Gmail App Password (16 characters)" -AsSecureString
+    $env:MAIL_USERNAME = $mailUser
+    $env:MAIL_PASSWORD = ([System.Net.NetworkCredential]::new("", $mailSecure).Password) -replace '\s', ''
+    $env:EDUSYNAPSE_MAIL_ENABLED = "true"
+    Write-Host "Absence e-mails: ENABLED" -ForegroundColor Green
+} else {
+    $env:EDUSYNAPSE_MAIL_ENABLED = "false"
+    Write-Host "Absence e-mails: disabled (absences will be logged as Skipped)" -ForegroundColor Yellow
+}
+
 # Configure shared environment
 $env:DB_USERNAME = "root"
 $env:AI_SERVICE_API_KEY = $key

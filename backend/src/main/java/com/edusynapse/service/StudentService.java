@@ -95,7 +95,7 @@ public class StudentService {
         s.setEnrollmentNo(r.enrollmentNo().trim().toUpperCase()); s.setName(r.name().trim()); s.setEmail(r.email().trim().toLowerCase());
         s.setPhone(BranchService.blank(r.phone())); s.setDateOfBirth(r.dateOfBirth()); s.setGender(BranchService.blank(r.gender()));
         s.setAddress(BranchService.blank(r.address())); s.setGuardianName(BranchService.blank(r.guardianName()));
-        s.setGuardianPhone(BranchService.blank(r.guardianPhone())); s.setBranch(b);
+        s.setGuardianPhone(BranchService.blank(r.guardianPhone())); s.setGuardianEmail(BranchService.blank(r.guardianEmail())); s.setBranch(b);
         s.setAdmissionDate(r.admissionDate() != null ? r.admissionDate() : (s.getId() == null ? LocalDate.now() : s.getAdmissionDate()));
         s.setStatus(r.status());
     }
@@ -115,7 +115,7 @@ public class StudentService {
 
     private StudentDto.Response toResponse(Student s, Enrollment e) {
         return new StudentDto.Response(s.getId(), s.getEnrollmentNo(), s.getName(), s.getEmail(), s.getPhone(), s.getDateOfBirth(),
-                s.getGender(), s.getAddress(), s.getGuardianName(), s.getGuardianPhone(), s.getBranch().getId(), s.getBranch().getName(),
+                s.getGender(), s.getAddress(), s.getGuardianName(), s.getGuardianPhone(), s.getGuardianEmail(), s.getBranch().getId(), s.getBranch().getName(),
                 e == null ? null : e.getCourse().getId(), e == null ? null : e.getCourse().getName(), s.getAdmissionDate(), s.getStatus());
     }
 }

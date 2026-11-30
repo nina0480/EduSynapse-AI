@@ -43,7 +43,7 @@ public class SecurityConfig {
                 // AI Center (run agents, view and decide recommendations): administrators only
                 .requestMatchers("/api/ai/**").hasRole("ADMIN")
                 // Reads: dashboard, faculty, courses, resources and admissions are for admin and branch manager only
-                .requestMatchers(HttpMethod.GET, "/api/dashboard/**", "/api/faculty/**", "/api/courses/**", "/api/resources/**", "/api/admissions/**").hasAnyRole("ADMIN", "BRANCH_MANAGER")
+                .requestMatchers(HttpMethod.GET, "/api/dashboard/**", "/api/faculty/**", "/api/courses/**", "/api/resources/**", "/api/admissions/**", "/api/notifications/**").hasAnyRole("ADMIN", "BRANCH_MANAGER")
                 // Other reads (branches, students, attendance) need sign-in; services restrict non-admins to their own branch
                 .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
                 // Writes (POST/PUT/DELETE)

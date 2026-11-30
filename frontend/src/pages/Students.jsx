@@ -21,6 +21,7 @@ const fields = [
   { name: 'courseId', label: 'Course', type: 'select', source: COURSES, asNumber: true, hint: 'Changing the course drops the previous active enrollment' },
   { name: 'guardianName', label: 'Guardian name', maxLength: 100 },
   { name: 'guardianPhone', label: 'Guardian phone', pattern: PHONE, patternMessage: 'Enter a valid phone number' },
+  { name: 'guardianEmail', label: 'Guardian email', type: 'email', hint: 'Absence notices are e-mailed here automatically' },
   { name: 'admissionDate', label: 'Admission date', type: 'date' },
   { name: 'status', label: 'Status', type: 'select', required: true, options: STATUS, default: 'ACTIVE' },
   { name: 'address', label: 'Address', type: 'textarea', maxLength: 255 },
@@ -49,7 +50,7 @@ export default function Students() {
         { label: 'Enrollment no.', value: r.enrollmentNo }, { label: 'Name', value: r.name }, { label: 'Email', value: r.email },
         { label: 'Phone', value: r.phone }, { label: 'Date of birth', value: fmtDate(r.dateOfBirth) }, { label: 'Gender', value: r.gender },
         { label: 'Branch', value: r.branchName }, { label: 'Course', value: r.courseName || 'Unassigned' },
-        { label: 'Guardian', value: r.guardianName }, { label: 'Guardian phone', value: r.guardianPhone },
+        { label: 'Guardian', value: r.guardianName }, { label: 'Guardian phone', value: r.guardianPhone }, { label: 'Guardian email', value: r.guardianEmail },
         { label: 'Admission date', value: fmtDate(r.admissionDate) }, { label: 'Status', value: <Badge value={r.status} /> },
         { label: 'Address', value: r.address },
       ]} />

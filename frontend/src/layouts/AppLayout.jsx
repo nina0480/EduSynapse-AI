@@ -13,6 +13,7 @@ const NAV = [
   { to: '/assessments', label: 'Assessments', icon: '📝' },
   { to: '/resources', label: 'Resources', icon: '🧰' },
   { to: '/admissions', label: 'Admissions', icon: '📥' },
+  { to: '/notifications', label: 'Notifications', icon: '✉️' },
   { to: '/ai-center', label: 'AI Center', icon: '🤖' },
 ];
 
